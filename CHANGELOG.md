@@ -33,4 +33,4 @@ All notable changes to this project are listed here. Versions follow
 - **A worked review.** `examples/review-widget.md` shows the report shape and
   the transaction/tenant-first ranking on a small widget endpoint.
 
-[Unreleased]: https://github.com/Facta-Dev/beautiful-j2ee/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/Facta-Dev/beautiful-j2ee/compare/v0.1.1...HEAD

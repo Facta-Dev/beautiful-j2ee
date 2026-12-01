@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "beautiful-j2ee",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Write, review, port, and enforce idiomatic Java enterprise backends on J2EE / Jakarta EE 11: three skills distilled from the Jakarta EE specification, the Jakarta/MicroProfile guides, and the facta J2EE handbook, plus a drop-in Checkstyle config.",
   "author": {
     "name": "Facta-Dev",
