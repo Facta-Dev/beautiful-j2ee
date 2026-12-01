@@ -31,19 +31,21 @@ These skills are the runnable, machine-checked enforcement of the
 [`PLAYBOOK_MASTER.md`](https://github.com/Facta-Dev/ai-coding-playbook/blob/main/PLAYBOOK_MASTER.md) — the catalog, precedence and
 cross-playbook invariants — then read
 [`PLAYBOOK_JAVA_J2EE.md`](https://github.com/Facta-Dev/ai-coding-playbook/blob/main/PLAYBOOK_JAVA_J2EE.md) for this stack, and use this repository as
-the worked example. The set has the master plus twenty platform playbooks,
-split into `_PART<n>` files where needed; the repository also ships twelve
-runnable kits (Go, Rust, Node.js, Python, Java, extension, desktop, React
+the worked example. The set has the master plus the platform playbooks indexed in the playbook set's README §3,
+split into `_PART<n>` files where needed; the repository also ships thirteen
+runnable kits (Go, Rust, Node.js, Python, Java, extension, desktop, desktop-electron, React
 Native, Android, iOS, frontend, CLI), the model-routing guide and the
 instruction-budget tooling. The shared contracts (`PLAYBOOK_URLS.md`,
 `PLAYBOOK_TESTS.md`, `PLAYBOOK_SECURITY.md`, `PLAYBOOK_AUDIT.md`,
 `PLAYBOOK_CLAUDE_CODE.md`) apply across the series.
 
-This repository is one of the twelve implementations of the single playbook
+This repository is one of the thirteen implementations of the single playbook
 set (the **1:n** series: `ai-coding-playbook` is the 1, the Beautiful
 repositories are the n). It implements `PLAYBOOK_JAVA_J2EE.md`; the playbook governs this
 repository, and implementation gaps are reported upstream. The rule is in
 [`PLAYBOOK_MASTER_PART3.md` §12](https://github.com/Facta-Dev/ai-coding-playbook/blob/main/PLAYBOOK_MASTER_PART3.md).
+
+Before this repository's build, review or port skills run, a system or change is designed under [`PLAYBOOK_BLUEPRINT.md`](https://github.com/Facta-Dev/ai-coding-playbook/blob/main/PLAYBOOK_BLUEPRINT.md): the user-scope `blueprint` skill interviews, locks the stack, and hands off a self-contained bundle naming this repository as the implementation.
 
 
 ## Why
@@ -271,17 +273,18 @@ rule without a source and a failing example is a preference, not a rule. See
 ## Siblings
 
 Beautiful J2EE is part of the Beautiful series for the facta playbooks:
+[beautifulandroid](https://github.com/Facta-Dev/beautifulandroid),
+[beautifulcli](https://github.com/Facta-Dev/beautifulcli),
+[beautifulelectron](https://github.com/Facta-Dev/beautifulelectron),
+[beautifulextension](https://github.com/Facta-Dev/beautifulextension),
 [beautifulgo](https://github.com/Facta-Dev/beautifulgo),
+[beautifulios](https://github.com/Facta-Dev/beautifulios),
 [beautifulnodejs](https://github.com/Facta-Dev/beautifulnodejs),
 [beautifulpython](https://github.com/Facta-Dev/beautifulpython),
-[beautifulrust](https://github.com/Facta-Dev/beautifulrust),
-[beautifulreact](https://github.com/Facta-Dev/beautifulreact),
-[beautifulextension](https://github.com/Facta-Dev/beautifulextension),
-[beautifulcli](https://github.com/Facta-Dev/beautifulcli),
-[beautifulreactnative](https://github.com/Facta-Dev/beautifulreactnative),
 [beautifulqt](https://github.com/Facta-Dev/beautifulqt),
-[beautifulandroid](https://github.com/Facta-Dev/beautifulandroid) and
-[beautifulios](https://github.com/Facta-Dev/beautifulios).
+[beautifulreact](https://github.com/Facta-Dev/beautifulreact),
+[beautifulreactnative](https://github.com/Facta-Dev/beautifulreactnative),
+[beautifulrust](https://github.com/Facta-Dev/beautifulrust).
 
 ## License
 
