@@ -6,6 +6,12 @@ All notable changes to this project are listed here. Versions follow
 
 ## [Unreleased]
 
+- Added [`beautifuldevops`](https://github.com/Facta-Dev/beautifuldevops) as the fifteenth implementation; the series now reads fifteen implementations in the README and routing rule. The kit count stays thirteen.
+
+- Added [`beautifulmcp`](https://github.com/Facta-Dev/beautifulmcp) as the fourteenth implementation; the series now reads fourteen implementations in the README and routing rule. The kit count stays thirteen.
+
+- Documented the pre-code design contract ([`PLAYBOOK_BLUEPRINT.md`](https://github.com/Facta-Dev/ai-coding-playbook/blob/main/PLAYBOOK_BLUEPRINT.md)) in the routing rule and README; corrected the series count to thirteen.
+
 ### Added
 
 - **Three skills for J2EE / Jakarta EE 11.** `j2ee-best-practices` steers new
@@ -33,4 +39,4 @@ All notable changes to this project are listed here. Versions follow
 - **A worked review.** `examples/review-widget.md` shows the report shape and
   the transaction/tenant-first ranking on a small widget endpoint.
 
-[Unreleased]: https://github.com/Facta-Dev/beautiful-j2ee/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/Facta-Dev/beautiful-j2ee/compare/v0.1.1...HEAD
