@@ -187,18 +187,22 @@ The unbreakable rules:
 
 The repo ships eight [Archify](https://github.com/tt-a1i/archify) diagrams under
 [`docs/architecture/`](docs/architecture/README.md), each a standalone HTML page
-you can open, pan and zoom in a browser.
+you can open, pan and zoom in a browser, with a static SVG export beside each.
 
-| Diagram | Type | Shows |
-|---|---|---|
-| [c4-containers](docs/architecture/c4-containers.html) | architecture | `apps/api` and `apps/worker` on a Jakarta EE server, PostgreSQL with tenant RLS, the JMS broker, the OIDC issuer |
-| [services-slices](docs/architecture/services-slices.architecture.html) | architecture | the `features/<slice>` module graph and the dependency walls it enforces |
-| [auth-algorithm](docs/architecture/auth-algorithm.workflow.html) | workflow | token validation → tenant claim → permission and ownership → RLS → write → audit |
-| [outbox-algorithm](docs/architecture/outbox-algorithm.workflow.html) | workflow | the transactional outbox: commit together, claim, publish, settle, dead-letter |
-| [auth-sequence](docs/architecture/auth-sequence.sequence.html) | sequence | one request from the client to PostgreSQL and back |
-| [outbox-sequence](docs/architecture/outbox-sequence.sequence.html) | sequence | the outbox drain and the at-least-once delivery |
-| [database-dataflow](docs/architecture/database-dataflow.dataflow.html) | dataflow | where the state goes: tenant tables, the outbox row, the broker |
-| [runtime-lifecycle](docs/architecture/runtime-lifecycle.lifecycle.html) | lifecycle | boot → composition → migrations → serve → request, with the fail-closed endings |
+<p align="center">
+  <img src="docs/architecture/c4-containers.svg" alt="C4 container view of Beautiful J2EE: API clients, a Jakarta EE 11 server running apps/api and apps/worker as composition roots, PostgreSQL with tenant row-level security, a JMS broker and the OIDC token issuer" width="720">
+</p>
+
+| Diagram | Type | Shows | SVG |
+|---|---|---|---|
+| [c4-containers](docs/architecture/c4-containers.html) | architecture | `apps/api` and `apps/worker` on a Jakarta EE server, PostgreSQL with tenant RLS, the JMS broker, the OIDC issuer | [svg](docs/architecture/c4-containers.svg) |
+| [services-slices](docs/architecture/services-slices.architecture.html) | architecture | the `features/<slice>` module graph and the dependency walls it enforces | [svg](docs/architecture/services-slices.architecture.svg) |
+| [auth-algorithm](docs/architecture/auth-algorithm.workflow.html) | workflow | token validation → tenant claim → permission and ownership → RLS → write → audit | [svg](docs/architecture/auth-algorithm.workflow.svg) |
+| [outbox-algorithm](docs/architecture/outbox-algorithm.workflow.html) | workflow | the transactional outbox: commit together, claim, publish, settle, dead-letter | [svg](docs/architecture/outbox-algorithm.workflow.svg) |
+| [auth-sequence](docs/architecture/auth-sequence.sequence.html) | sequence | one request from the client to PostgreSQL and back | [svg](docs/architecture/auth-sequence.sequence.svg) |
+| [outbox-sequence](docs/architecture/outbox-sequence.sequence.html) | sequence | the outbox drain and the at-least-once delivery | [svg](docs/architecture/outbox-sequence.sequence.svg) |
+| [database-dataflow](docs/architecture/database-dataflow.dataflow.html) | dataflow | where the state goes: tenant tables, the outbox row, the broker | [svg](docs/architecture/database-dataflow.dataflow.svg) |
+| [runtime-lifecycle](docs/architecture/runtime-lifecycle.lifecycle.html) | lifecycle | boot → composition → migrations → serve → request, with the fail-closed endings | [svg](docs/architecture/runtime-lifecycle.lifecycle.svg) |
 
 ## The lints config
 
