@@ -3,7 +3,7 @@
 
 A full compile needs Qt and a build; this pass is the offline gate that runs
 everywhere: it strips comments and literals and verifies that braces, brackets
-and parentheses balance in each ```cpp block. `scripts/check-build.sh` compiles
+and parentheses balance in each ```java block. `scripts/check-build.sh` compiles
 the runnable example when Qt is available; the two together are the example
 gate.
 
@@ -35,7 +35,7 @@ def doc_files(root: Path):
     return sorted(found)
 
 
-def cpp_blocks(text: str):
+def java_blocks(text: str):
     """Yield (start_line, code) for each java fenced block."""
     fence = None
     lang = ""
@@ -92,6 +92,13 @@ def check_balance(code: str):
             line += code[i:end].count("\n")
             i = end + 2
             continue
+        if ch == '"' and code.startswith('"""', i):
+            end = code.find('"""', i + 3)
+            if end == -1:
+                return line, "unterminated text block"
+            line += code[i:end].count("\n")
+            i = end + 3
+            continue
         if ch in "\"'":
             quote = ch
             i += 1
@@ -116,7 +123,7 @@ def check_repo(root: Path):
     checked = 0
     for path in doc_files(root):
         text = path.read_text(encoding="utf-8")
-        for start, code in cpp_blocks(text):
+        for start, code in java_blocks(text):
             checked += 1
             result = check_balance(code)
             if result:

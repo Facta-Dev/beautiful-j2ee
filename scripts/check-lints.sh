@@ -12,16 +12,26 @@ if ! command -v checkstyle >/dev/null 2>&1; then
   exit 0
 fi
 
-if checkstyle -c lints/checkstyle.xml lints/check/Clean.java >/tmp/checkstyle-clean.log 2>&1; then
+clean_log="$(mktemp)"
+violations_log="$(mktemp)"
+trap 'rm -f "$clean_log" "$violations_log"' EXIT
+
+if checkstyle -c lints/checkstyle.xml lints/check/Clean.java >"$clean_log" 2>&1; then
   echo "check-lints: clean control is quiet"
 else
-  cat /tmp/checkstyle-clean.log >&2
+  cat "$clean_log" >&2
   echo "check-lints: FAIL — the clean control reported a finding" >&2
   exit 1
 fi
 
-if checkstyle -c lints/checkstyle.xml lints/check/Violations.java >/tmp/checkstyle-violations.log 2>&1; then
+if checkstyle -c lints/checkstyle.xml lints/check/Violations.java >"$violations_log" 2>&1; then
   echo "check-lints: FAIL — the violation harness stayed quiet" >&2
+  exit 1
+fi
+
+if ! grep -q '\[ERROR\]' "$violations_log"; then
+  cat "$violations_log" >&2
+  echo "check-lints: FAIL — checkstyle failed without reporting a violation" >&2
   exit 1
 fi
 

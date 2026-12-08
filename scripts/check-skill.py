@@ -360,6 +360,13 @@ def _split_flow(inner: str) -> List[str]:
     return parts
 
 
+_YAML_ESCAPES = {
+    "0": "\0", "a": "\a", "b": "\b", "t": "\t", "n": "\n", "v": "\v",
+    "f": "\f", "r": "\r", "e": "\x1b", " ": " ", '"': '"', "/": "/",
+    "\\": "\\", "N": "\u0085",
+}
+
+
 def _parse_quoted(raw: str, line_no: int) -> str:
     quote = raw[0]
     if quote not in "'\"" or len(raw) < 2 or raw[-1] != quote:
@@ -378,8 +385,21 @@ def _parse_quoted(raw: str, line_no: int) -> str:
         if i + 1 >= len(inner):
             break
         nxt = inner[i + 1]
-        mapping = {"n": "\n", "t": "\t", "r": "\r", "\\": "\\", '"': '"'}
-        out.append(mapping.get(nxt, nxt))
+        if nxt in _YAML_ESCAPES:
+            out.append(_YAML_ESCAPES[nxt])
+            i += 2
+            continue
+        width = {"x": 2, "u": 4, "U": 8}.get(nxt)
+        if width and i + 1 + width < len(inner):
+            digits = inner[i + 2:i + 2 + width]
+            if all(c in "0123456789abcdefABCDEF" for c in digits):
+                try:
+                    out.append(chr(int(digits, 16)))
+                except ValueError:
+                    out.append(nxt)
+                i += 2 + width
+                continue
+        out.append(nxt)
         i += 2
     return "".join(out)
 
@@ -769,7 +789,7 @@ class Checker:
                     unreleased_line,
                     "[Unreleased] compare link is missing",
                 )
-            elif version not in links["Unreleased"][0]:
+            elif not _mentions_version(links["Unreleased"][0], version):
                 self.add(
                     path,
                     links["Unreleased"][1],
@@ -782,7 +802,7 @@ class Checker:
                     version_line,
                     "compare link for [%s] is missing" % version,
                 )
-            elif version not in links[version][0]:
+            elif not _mentions_version(links[version][0], version):
                 self.add(
                     path,
                     links[version][1],
@@ -1020,6 +1040,12 @@ class Checker:
             self.add(graders_dir, 1, "missing graders directory")
         else:
             self._check_graders(graders_dir)
+        if scaffold == "":
+            self.add(
+                case_yaml,
+                self._loc(locs, "context", "scaffold_script", default=1),
+                "scaffold_script must not be empty",
+            )
         script_name = scaffold if isinstance(scaffold, str) else None
         script_path = case_dir / script_name if script_name else case_dir / "place-files.sh"
         if script_name and not script_path.is_file():
@@ -1103,11 +1129,19 @@ def _normalize_url(raw: str) -> str:
 
 
 def _is_relative(url: str) -> bool:
-    if not url or url.startswith("#") or url.startswith("//"):
+    if not url or url.startswith("#") or url.startswith("/"):
         return False
     if SCHEME_RE.match(url):
         return False
     return True
+
+
+def _mentions_version(url: str, version: str) -> bool:
+    """True when `version` appears in `url` as a whole tag (`v1.2.3`),
+    not as a prefix of a longer token such as `v1.2.3-rc1` or `1.2.3.4`."""
+    return re.search(
+        r"(?<![\w.])v?" + re.escape(version) + r"(?:$|/|#|\?|\.\.\.)", url
+    ) is not None
 
 
 def _json_key_line(path: Path, key: str) -> int:
