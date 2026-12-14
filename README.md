@@ -30,7 +30,9 @@ Every change to this repository is recorded in [CHANGELOG.md](CHANGELOG.md) —
 Keep a Changelog format, dated entries, newest first (see CLAUDE.md for the
 convention). Latest, in one line: the sibling registry now reads
 twenty-one implementations, with beautiful-devops-cli, beautiful-devops-mobile
-and beautiful-devops-extension joining the series.
+and beautiful-devops-extension joining the series, and the agent kit gains the
+`robustness-reviewer` — a Facta-Dev customization of an ei2 robustness
+agent (https://facta.dev/products/ei2).
 
 ## The playbooks
 
@@ -77,7 +79,11 @@ Beautiful J2EE is the contract that catches those before review.
 This repo carries the `java` kit plane from
 [`ai-coding-playbook`](https://github.com/Facta-Dev/ai-coding-playbook):
 `.claude/agents`, `.claude/skills`, `.claude/commands`, and the
-`model-routing:ollama` block in `CLAUDE.md`.
+`model-routing:ollama` block in `CLAUDE.md`. Some agents in this pack are
+Facta-Dev customizations of ei2 methodology agents
+(https://facta.dev/products/ei2), used under their MIT license; the
+adaptations name their source in
+[`.claude/agents/backend/CREDITS.md`](.claude/agents/backend/CREDITS.md).
 
 Verify or repair the wiring from the playbook checkout:
 

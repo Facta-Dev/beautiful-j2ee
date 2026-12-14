@@ -20,6 +20,17 @@ All notable changes to this project are listed here. Versions follow
   a dated entry here in the same change; README.md carries the synthesis and
   link.
 
+### Added
+
+- The agent kit gains
+  [`robustness-reviewer`](.claude/agents/backend/robustness-reviewer.md), a
+  Facta-Dev customization of the ei2 agents package `aap-robustness` (robustness
+  and fault tolerance methodology, [https://facta.dev/products/ei2](https://facta.dev/products/ei2),
+  MIT): the maturity ladder and the four failure seams (effects, hangs,
+  recovery, containment) re-anchored to `PLAYBOOK_JAVA_J2EE.md`, with the
+  `j2ee-review` report shape and provenance in
+  [.claude/agents/backend/CREDITS.md](.claude/agents/backend/CREDITS.md).
+
 ## [Unreleased]
 
 - Added an Open Code Review (`ocr`) pre-pass to the `review` skill: `ocr delegate preview|rule` selects the reviewable files and seeds the rule set, and a native `ocr review --model <tier>` pass can fold its line-level findings into the verdict.
