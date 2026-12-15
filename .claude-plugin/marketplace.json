@@ -9,7 +9,8 @@
     {
       "name": "beautiful-j2ee",
       "source": "./",
-      "description": "Skills that teach Claude to write, review, and port idiomatic J2EE / Jakarta EE backends, with the module and tenant-isolation contract and a proven Checkstyle config."
+      "description": "Skills that teach Claude to write, review, and port idiomatic J2EE / Jakarta EE backends, with the module and tenant-isolation contract and a proven Checkstyle config.",
+      "version": "0.1.2"
     }
   ]
 }

@@ -1140,7 +1140,7 @@ def _mentions_version(url: str, version: str) -> bool:
     """True when `version` appears in `url` as a whole tag (`v1.2.3`),
     not as a prefix of a longer token such as `v1.2.3-rc1` or `1.2.3.4`."""
     return re.search(
-        r"(?<![\w.])v?" + re.escape(version) + r"(?:$|/|#|\?|\.\.\.)", url
+        r"(?<!\d)v?" + re.escape(version) + r"(?:$|/|#|\?|\.\.\.)", url
     ) is not None
 
 
